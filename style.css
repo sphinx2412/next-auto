@@ -46,7 +46,10 @@ p { margin: 0; }
 svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
 .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
-.section { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
+.section { padding: clamp(56px, 7vw, 96px) 0; position: relative; }
+/* две соседние секции без фона не должны давать двойной отступ */
+.partners.section + .contact.section,
+.services.section + .about.section { padding-top: 0; }
 
 ::selection { background: var(--orange); color: #fff; }
 
@@ -369,7 +372,7 @@ html:lang(sr) .lang [data-set-lang="sr"] { background: var(--orange); color: #ff
 
 /* ---------- why ---------- */
 .why { background: var(--bg-2); border-block: 1px solid var(--line); }
-.why-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
+.why-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; margin-bottom: 40px; }
 .why-head .h2 { margin-bottom: 0; }
 .why-tagline {
   font-size: clamp(17px, 1.5vw, 20px); color: var(--muted);
@@ -395,7 +398,7 @@ html:lang(sr) .lang [data-set-lang="sr"] { background: var(--orange); color: #ff
 .why-item p { color: var(--muted); font-size: 15.5px; }
 
 /* ---------- partners ---------- */
-.partners-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 44px; }
+.partners-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 32px; }
 .partners-head .h2 { margin-bottom: 0; }
 .partners-note { color: var(--muted); max-width: 46ch; justify-self: end; }
 .partners-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
