@@ -46,7 +46,7 @@
       }
     }
     burger.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open')); });
-    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.querySelectorAll('#mobile-menu a, .brand').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
     matchMedia('(min-width: 1081px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
