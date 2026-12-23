@@ -4,7 +4,7 @@
 
   // ---------- language switch ----------
   var titles = {
-    ru: 'NEXT AUTO — Автосервис в Сербии в Нови Саде · демо-версия',
+    ru: 'NEXT AUTO — автосервис в Нови Саде, Сербия · демо-версия',
     sr: 'NEXT AUTO — Autoservis Novi Sad · demo verzija'
   };
   function setLang(l) {
