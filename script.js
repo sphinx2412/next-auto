@@ -22,25 +22,95 @@
 
   // ---------- header background on scroll ----------
   var header = document.querySelector('.header');
-  var band = document.querySelector('.photo-band-img');
   function onScroll() {
     header.classList.toggle('scrolled', window.scrollY > 20);
-    if (band) {
-      var r = band.parentElement.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight) {
-        band.style.transform = 'translateY(' + ((r.top - innerHeight / 2) * -0.12).toFixed(1) + 'px)';
-      }
-    }
   }
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // ---------- brands marquee: duplicate set for seamless loop ----------
-  var track = document.querySelector('.marquee-track');
+  // ---------- brands marquee: автопрокрутка + ручная (drag / swipe / тачпад / стрелки) ----------
+  var mq = document.querySelector('.marquee');
+  var track = mq && mq.querySelector('.marquee-track');
   if (track) {
-    var copy = track.firstElementChild.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    track.appendChild(copy);
+    // два дубля набора, чтобы лента была бесшовной в обе стороны
+    for (var k = 0; k < 2; k++) {
+      var copy = track.firstElementChild.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      track.appendChild(copy);
+    }
+
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var BASE = reduce ? 0 : 0.6;     // базовая скорость, px за кадр (60 fps)
+    var setW = 0, pos = 0, vel = BASE, hover = false;
+    var drag = null;                 // { x, lastX, lastT, moved }
+
+    function measure() {
+      setW = track.firstElementChild.offsetWidth;
+      if (!pos) pos = setW;          // стартуем со средней копии: есть запас в обе стороны
+    }
+    function wrap() {
+      if (!setW) return;
+      while (pos >= setW * 2) pos -= setW;
+      while (pos < setW) pos += setW;
+    }
+    measure();
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+
+    var last = performance.now();
+    function frame(now) {
+      var dt = Math.min(now - last, 50) / 16.67;
+      last = now;
+      if (!drag) {
+        var target = hover ? 0 : BASE;
+        vel += (target - vel) * Math.min(1, 0.04 * dt);   // инерция плавно возвращается к базовой скорости
+        pos += vel * dt;
+      }
+      wrap();
+      mq.scrollLeft = pos;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    // мышь и палец
+    mq.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    mq.addEventListener('pointerleave', function () { hover = false; });
+    mq.addEventListener('pointerdown', function (e) {
+      drag = { lastX: e.clientX, lastT: performance.now() };
+      vel = 0;
+      mq.classList.add('dragging');
+      mq.setPointerCapture(e.pointerId);
+    });
+    mq.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.lastX, t = performance.now();
+      pos -= dx;
+      vel = -dx / Math.max(1, (t - drag.lastT) / 16.67);   // скорость для инерции после отпускания
+      drag.lastX = e.clientX; drag.lastT = t;
+    });
+    function endDrag() {
+      if (!drag) return;
+      if (performance.now() - drag.lastT > 80) vel = 0;  // остановились перед отпусканием — без броска
+      vel = Math.max(-60, Math.min(60, vel));
+      drag = null;
+      mq.classList.remove('dragging');
+    }
+    mq.addEventListener('pointerup', endDrag);
+    mq.addEventListener('pointercancel', endDrag);
+
+    // горизонтальный скролл тачпадом / shift+колесо
+    mq.addEventListener('wheel', function (e) {
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!d) return;
+      e.preventDefault();
+      pos += d;
+      vel = 0;
+    }, { passive: false });
+
+    // стрелки — ускорение в нужную сторону
+    var prev = document.querySelector('.mq-prev'), next = document.querySelector('.mq-next');
+    if (prev) prev.addEventListener('click', function () { vel = Math.max(vel, 0) - 28; hover = false; });
+    if (next) next.addEventListener('click', function () { vel = Math.min(vel, 0) + 28; hover = false; });
   }
 
   // ---------- reveal on scroll ----------
