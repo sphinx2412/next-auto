@@ -52,6 +52,9 @@
         <button type="button" data-set-lang="ru">RU</button>
         <button type="button" data-set-lang="sr">SR</button>
       </div>
+      <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
       <a class="btn btn-primary btn-sm header-call" href="tel:+381621679845">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
         <span>+381 62 1679845</span>
@@ -60,6 +63,26 @@
   </div>
 </header>
 
+<!-- мобильное меню -->
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mm-nav" aria-label="Menu">
+    <a href="#services"><span class="ru">Услуги</span><span class="sr">Usluge</span></a>
+    <a href="#about"><span class="ru">О нас</span><span class="sr">O nama</span></a>
+    <a href="#partners"><span class="ru">Партнёры</span><span class="sr">Partneri</span></a>
+    <a href="#contact"><span class="ru">Контакты</span><span class="sr">Kontakt</span></a>
+  </nav>
+  <div class="mm-foot">
+    <a class="btn btn-primary btn-lg" href="tel:+381621679845"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+381 62 1679845</span></a>
+    <p class="mm-links">
+      <a href="https://wa.me/381621679845" target="_blank" rel="noopener">WhatsApp</a> ·
+      <a href="viber://chat?number=%2B381621679845">Viber</a> ·
+      <a href="https://t.me/nextautors" target="_blank" rel="noopener">Telegram</a> ·
+      <a href="https://www.instagram.com/nextautors/" target="_blank" rel="noopener">Instagram</a>
+    </p>
+    <p class="mm-addr">Subotička 69, Novi Sad</p>
+  </div>
+</div>
+
 <main>
 
 <!-- ============ HERO ============ -->
@@ -67,9 +90,12 @@
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
    <div class="hero-text">
-    <p class="eyebrow reveal">
-      <span class="ru">NEXT AUTO — русский автосервис в Нови Саде</span>
-      <span class="sr">NEXT AUTO · SUBOTIČKA 69, NOVI SAD</span>
+    <p class="hero-tag reveal">
+      <span class="ht-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+      <span class="ht-text">
+        <span class="ru"><b>Русский автосервис</b> и&nbsp;автозапчасти в&nbsp;Нови Саде</span>
+        <span class="sr"><b>Ruski autoservis</b> i&nbsp;auto-delovi u&nbsp;Novom Sadu</span>
+      </span>
     </p>
 
     <h1 class="hero-title reveal">
@@ -82,11 +108,6 @@
       <span class="sr">Popravljamo vaše vozilo i prodajemo auto-delove po najboljim cenama u Srbiji!</span>
     </p>
 
-    <ul class="hero-benefits reveal">
-      <li><span class="hb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ru">Говорим по-русски</span><span class="sr">Govorimo srpski i ruski</span></li>
-      <li><span class="hb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ru">Оригинальные запчасти</span><span class="sr">Originalni auto-delovi</span></li>
-      <li><span class="hb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ru">Нормо-час 4&nbsp;000 RSD</span><span class="sr">Radni sat 4.000 RSD</span></li>
-    </ul>
 
     <div class="hero-cta reveal">
       <a class="btn btn-primary btn-lg ru" href="https://wa.me/381621679845?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.85 4.85 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.25 3.76c1.58.68 2.2.74 2.99.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.07-.1-.23-.17-.48-.29z"/></svg><span>Записаться в WhatsApp</span></a>
@@ -146,7 +167,6 @@
 <section class="services section" id="services">
   <div class="services-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker reveal"><span class="ru">Услуги</span><span class="sr">Usluge</span></p>
     <h2 class="h2 reveal">
       <span class="ru">НАШИ УСЛУГИ</span>
       <span class="sr">NAŠE USLUGE</span>
@@ -185,7 +205,6 @@
 <section class="about section" id="about">
   <div class="wrap about-grid">
     <div class="about-text">
-      <p class="kicker reveal"><span class="ru">О нас</span><span class="sr">O nama</span></p>
       <h2 class="h2 about-title reveal">
         <span class="ru">Ищете качественный русский автосервис и магазин автозапчастей в Сербии?</span>
         <span class="sr">Tražite kvalitetan autoservis i delove u Novom Sadu?</span>
@@ -225,7 +244,6 @@
   <div class="wrap">
     <div class="why-head">
       <div>
-        <p class="kicker reveal"><span class="ru">Почему мы</span><span class="sr">Zašto mi</span></p>
         <h2 class="h2 reveal">
           <span class="ru">МЫ — РУССКИЙ АВТОСЕРВИС И МАГАЗИН АВТОЗАПЧАСТЕЙ В НОВИ САДЕ</span>
           <span class="sr">MI SMO RUSKI AUTOSERVIS I PRODAVNICA AUTO-DELOVA U NOVOM SADU!</span>
@@ -270,7 +288,6 @@
   <div class="wrap">
     <div class="partners-head">
       <div>
-        <p class="kicker reveal"><span class="ru">Бренды запчастей</span><span class="sr">Brendovi delova</span></p>
         <h2 class="h2 reveal"><span class="ru">Партнёры</span><span class="sr">Partneri</span></h2>
       </div>
       <p class="partners-note reveal"><span class="ru">Если вы хотите стать нашим партнёром или спонсором — свяжитесь с нами.</span><span class="sr">Ako želite da postanete naš partner ili sponzor, slobodno nas kontaktirajte.</span></p>
@@ -292,7 +309,6 @@
 <section class="contact section" id="contact">
   <div class="wrap contact-grid">
     <div class="contact-card reveal">
-      <p class="kicker"><span class="ru">Контакты</span><span class="sr">Kontakt</span></p>
       <h2 class="h2"><span class="ru">Свяжитесь с нами:</span><span class="sr">Kontaktirajte nas:</span></h2>
 
       <ul class="contact-list">

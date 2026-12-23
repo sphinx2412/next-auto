@@ -28,6 +28,29 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // ---------- мобильное меню ----------
+  var burger = document.querySelector('.burger');
+  var menu = document.getElementById('mobile-menu');
+  if (burger && menu) {
+    var closeTimer;
+    function setMenu(open) {
+      clearTimeout(closeTimer);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        menu.hidden = false;
+        menu.offsetHeight;                       // перерисовка, чтобы сработала анимация появления
+        root.classList.add('menu-open');
+      } else {
+        root.classList.remove('menu-open');
+        closeTimer = setTimeout(function () { menu.hidden = true; }, 250);
+      }
+    }
+    burger.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open')); });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    matchMedia('(min-width: 1081px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+  }
+
   // ---------- brands marquee: автопрокрутка + ручная (drag / swipe / тачпад / стрелки) ----------
   var mq = document.querySelector('.marquee');
   var track = mq && mq.querySelector('.marquee-track');
