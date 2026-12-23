@@ -227,6 +227,29 @@ html:lang(sr) .lang [data-set-lang="sr"] { background: var(--orange); color: #ff
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(200deg, transparent 50%, rgba(11,11,13,.7));
 }
+/* подсказка «листайте вниз» — только на десктопе */
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  display: grid; place-items: center; padding: 6px;
+  color: var(--muted); transition: color .2s;
+}
+.scroll-cue:hover { color: var(--orange); }
+.sc-mouse {
+  position: relative; display: block; width: 24px; height: 38px;
+  border: 2px solid currentColor; border-radius: 12px;
+}
+.sc-mouse::before {
+  content: ""; position: absolute; left: 50%; top: 7px;
+  width: 4px; height: 8px; margin-left: -2px; border-radius: 2px;
+  background: var(--orange);
+  animation: sc-wheel 1.8s ease-in-out infinite;
+}
+@keyframes sc-wheel {
+  0% { opacity: 0; transform: translateY(-3px); }
+  30% { opacity: 1; }
+  70% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 0; transform: translateY(10px); }
+}
 .price-badge {
   position: absolute; left: 18px; bottom: 18px; z-index: 1;
   display: grid; gap: 4px;
@@ -491,6 +514,10 @@ html:lang(sr) .lang [data-set-lang="sr"] { background: var(--orange); color: #ff
   .partners-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-in { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .hero-media img { aspect-ratio: 16 / 10; }
+  .scroll-cue { display: none; }
+}
+@media (max-height: 640px) {
+  .scroll-cue { display: none; }
 }
 @media (max-width: 600px) {
   :root { --head-h: 64px; --demo-h: 32px; }
