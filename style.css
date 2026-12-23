@@ -196,14 +196,7 @@ html:lang(sr) .lang [data-set-lang="sr"] { background: var(--orange); color: #ff
   font-size: 16px; color: var(--muted);
 }
 .hero-tag b { color: var(--text); font-weight: 700; }
-.ht-pin {
-  width: 40px; height: 40px; border-radius: 12px; flex: none;
-  display: grid; place-items: center;
-  background: var(--grad); color: #fff;
-  box-shadow: 0 10px 26px -8px rgba(246,103,23,.7);
-}
-.ht-pin svg { width: 20px; height: 20px; }
-.ht-text { padding-left: 14px; border-left: 1px solid var(--line-2); line-height: 1.35; }
+.ht-text { line-height: 1.35; }
 .hero-title {
   font-family: var(--font-head); font-weight: 800;
   font-size: clamp(31px, 4.6vw, 68px); line-height: 1.02; letter-spacing: -.025em;
